@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import logoImg from "@/imports/WhatsApp_Image_2026-09-07_at_3.33.34_PM.jpeg";
 import headerLogoImg from "@/imports/suprabiz-logo-header.png";
-import heroMarketingImg from "@/imports/suprabiz-hero-digital-marketing.jpg";
 import AboutPage from "./pages/AboutPage";
 import ServicesPage from "./pages/ServicesPage";
 import CoursesPage from "./pages/CoursesPage";
@@ -1505,11 +1504,11 @@ function Hero({ onNavigate }: { onNavigate?: (path: string) => void }) {
             </div>
           </div>
 
-          {/* Right Column — Digital Marketing Campaign Image Showcase */}
+          {/* Right Column — Marketing video */}
           <div className="w-full flex flex-col items-center lg:items-end">
             <HeroVisual />
 
-            {/* Mobile-only trust strip directly below image with Increasing Numbers */}
+            {/* Mobile-only trust strip directly below video with Increasing Numbers */}
             <div
               className="grid grid-cols-3 divide-x divide-[#08703A]/15 pt-6 mt-7 border-t border-[#08703A]/12 w-full text-center sm:hidden"
             >
@@ -1566,8 +1565,22 @@ function Hero({ onNavigate }: { onNavigate?: (path: string) => void }) {
 }
 
 function HeroVisual() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.play().catch((error) => {
+      if (error.name !== "NotAllowedError" || videoRef.current !== video) return;
+      video.muted = true;
+      // Native controls remain available if even muted autoplay is blocked.
+      video.play().catch(() => {});
+    });
+  }, []);
+
   return (
-    <div className="relative w-full max-w-[540px] group">
+    <div className="relative flex flex-col gap-3 w-full max-w-[540px] group">
       {/* Soft Green Radial Glow Behind Image */}
       <div
         className="absolute -inset-4 rounded-[40px] pointer-events-none -z-10"
@@ -1577,41 +1590,19 @@ function HeroVisual() {
         }}
       />
 
-      {/* Main Image Container with Signature Brand Wipe Curtain */}
-      <RevealImage
-        direction="left"
-        brandWipe={true}
-        delay={500}
-        className="rounded-[22px] sm:rounded-[28px] lg:rounded-[32px]"
-      >
-        <div
-          className="relative w-full h-[340px] xs:h-[400px] sm:h-[500px] lg:h-[550px] xl:h-[580px] rounded-[22px] sm:rounded-[28px] lg:rounded-[32px] overflow-hidden"
-          style={{
-            border: "1px solid rgba(8, 112, 58, 0.08)",
-            boxShadow: "0 24px 60px rgba(20, 55, 35, 0.10)",
-            background: "#FFFFFF",
-          }}
-        >
-          <img
-            src={heroMarketingImg}
-            alt="Digital marketing, social media ads, and SEO campaign workspace by SUPRABIZ"
-            className="w-full h-full object-cover object-[center_36%] block"
-            loading="eager"
-          />
-
-          {/* Subtle Top Inner Edge Highlight */}
-          <div
-            className="absolute inset-0 pointer-events-none rounded-[22px] sm:rounded-[28px] lg:rounded-[32px]"
-            style={{
-              boxShadow: "inset 0 1px 1px rgba(255, 255, 255, 0.5)",
-            }}
-          />
-        </div>
-      </RevealImage>
+      <video
+        ref={videoRef}
+        src="/video.mp4"
+        aria-label="Suprabiz marketing video"
+        autoPlay
+        playsInline
+        controls
+        className="block w-full aspect-video rounded-2xl bg-black shadow-xl"
+      />
 
       {/* Floating Card 1: SEO & Performance (Top Right - Desktop/Tablet Only) */}
       <div
-        className="hidden sm:block absolute -top-4 sm:-top-5 -right-2 sm:-right-5 z-20 transition-all duration-300 group-hover:-translate-y-[2px]"
+        className="hidden sm:block order-first self-end z-20 transition-all duration-300 group-hover:-translate-y-[2px]"
         style={{
           background: "rgba(255, 255, 255, 0.95)",
           backdropFilter: "blur(14px)",
@@ -1673,7 +1664,7 @@ function HeroVisual() {
 
       {/* Floating Card 2: Social Media (Repositioned safely on mobile so it never spills over) */}
       <div
-        className="absolute bottom-3 left-3 sm:-bottom-5 sm:-left-5 z-20 transition-all duration-300 group-hover:-translate-y-[2px] max-w-[calc(100%-24px)] px-3.5 py-3 sm:px-4.5 sm:py-3.5 min-w-[175px] sm:min-w-[195px]"
+        className="self-start z-20 transition-all duration-300 group-hover:-translate-y-[2px] max-w-[calc(100%-24px)] px-3.5 py-3 sm:px-4.5 sm:py-3.5 min-w-[175px] sm:min-w-[195px]"
         style={{
           background: "rgba(255, 255, 255, 0.95)",
           backdropFilter: "blur(14px)",
@@ -3296,6 +3287,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const url = new URL(window.location.pathname.replace(/\/$/, ""), "https://suprabiz.co.in/").href;
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
+
     if (currentPath === "/") {
       document.title = "SUPRABIZ | Branding & Digital Marketing Agency Ahmedabad";
       const metaDesc = document.querySelector('meta[name="description"]');
