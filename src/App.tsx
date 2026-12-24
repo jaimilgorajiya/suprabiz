@@ -1971,7 +1971,7 @@ function About({ onNavigate }: { onNavigate?: (path: string) => void }) {
               playsInline
               preload="none"
               onPlay={() => document.querySelector<HTMLVideoElement>("#hero-video")?.pause()}
-              className="block aspect-[9/16] w-full max-w-[min(360px,45svh)] rounded-3xl bg-black shadow-xl"
+              className="block aspect-[9/16] w-[min(100%,360px,45svh)] self-center rounded-3xl bg-black shadow-xl"
             />
           </RevealDirectional>
         </div>
