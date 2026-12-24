@@ -5,11 +5,9 @@ import AboutPage from "./pages/AboutPage";
 import ServicesPage from "./pages/ServicesPage";
 import CoursesPage from "./pages/CoursesPage";
 import ContactPage from "./pages/ContactPage";
-import aboutStrategyImg from "@/imports/suprabiz-about-strategy.jpg";
 import {
   RevealText,
   RevealEyebrow,
-  RevealImage,
   RevealLine,
   RevealDirectional,
   StaggerGroup,
@@ -1592,6 +1590,7 @@ function HeroVisual() {
 
       <video
         ref={videoRef}
+        id="hero-video"
         src="/video.mp4"
         aria-label="Suprabiz marketing video"
         autoPlay
@@ -1963,90 +1962,18 @@ function About({ onNavigate }: { onNavigate?: (path: string) => void }) {
             </div>
           </RevealDirectional>
 
-          {/* Right — Masked Curtain Image Reveal */}
-          <div className="relative w-full flex justify-center lg:justify-end">
-            <RevealImage direction="left" className="rounded-[32px] w-full max-w-[560px]">
-              {/* Ambient Glow */}
-              <div
-                className="relative w-full rounded-[32px] overflow-hidden bg-white border border-[rgba(8,112,58,0.12)] shadow-[0_20px_50px_rgba(20,55,35,0.08)] group"
-              >
-                {/* Main Workspace Image */}
-                <div className="relative aspect-[4/3.1] overflow-hidden">
-                  <img
-                    src={aboutStrategyImg}
-                    alt="SUPRABIZ Strategy & Creative Agency Workspace"
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-
-                  {/* Top Floating Glass Badge */}
-                  <div className="absolute top-4 left-4 right-4 sm:top-5 sm:left-5 sm:right-5 flex items-center justify-between pointer-events-none">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/92 backdrop-blur-md border border-white/60 shadow-sm">
-                      <span className="w-2 h-2 rounded-full bg-[#08703A] animate-pulse" />
-                      <span
-                        className="text-[11.5px] font-bold tracking-wide uppercase text-[#15241B]"
-                        style={{ fontFamily: "Manrope, sans-serif" }}
-                      >
-                        Administrative Office • Ahmedabad
-                      </span>
-                    </div>
-                    <span className="text-[11px] font-semibold text-white/90 bg-[#15241B]/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
-                      Gujarat, IN
-                    </span>
-                  </div>
-
-                  {/* Bottom Floating Frosted Caption */}
-                  <div className="absolute bottom-4 left-4 right-4 pointer-events-none">
-                    <div className="inline-flex flex-col gap-1 px-4 py-2.5 rounded-2xl bg-white/92 backdrop-blur-md border border-white/70 shadow-[0_8px_24px_rgba(20,55,35,0.08)]">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#FFC21C]" />
-                        <span className="text-[10px] font-extrabold text-[#08703A] uppercase tracking-[0.10em]">
-                          Creative &amp; Strategic Hub
-                        </span>
-                      </div>
-                      <p
-                        className="text-[#15241B] text-[13px] sm:text-[14px] font-bold leading-tight"
-                        style={{ fontFamily: "Manrope, sans-serif" }}
-                      >
-                        Strategic thinking meets high-performance execution.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Bottom Editorial Trust Bar */}
-                <div className="p-5 sm:p-6 bg-white border-t border-[#08703A]/[0.08] flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#E8F4EC] flex items-center justify-center text-[#08703A] font-bold text-sm shrink-0">
-                      ★
-                    </div>
-                    <div>
-                      <p className="text-[13.5px] font-bold text-[#15241B]" style={{ fontFamily: "Manrope, sans-serif" }}>
-                        Dedicated Agency Team
-                      </p>
-                      <p className="text-[11.5px] text-[#69746D]" style={{ fontFamily: "Inter, sans-serif" }}>
-                        Branding, campaigns &amp; web experiences
-                      </p>
-                    </div>
-                  </div>
-
-                  <a
-                    href="/about"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      if (onNavigate) onNavigate("/about");
-                      else window.location.pathname = "/about";
-                    }}
-                    className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[#08703A] hover:text-[#065A2E] transition-colors shrink-0 group/link"
-                    style={{ fontFamily: "Manrope, sans-serif" }}
-                  >
-                    <span>Learn More</span>
-                    <span className="transition-transform duration-200 group-hover/link:translate-x-1">→</span>
-                  </a>
-                </div>
-              </div>
-            </RevealImage>
-          </div>
+          <RevealDirectional direction="right" className="flex justify-center w-full">
+            <video
+              src="/suprabiz-intro.mp4"
+              poster="/suprabiz-intro.jpg"
+              aria-label="How Suprabiz approaches digital marketing"
+              controls
+              playsInline
+              preload="none"
+              onPlay={() => document.querySelector<HTMLVideoElement>("#hero-video")?.pause()}
+              className="block aspect-[9/16] w-full max-w-[min(360px,45svh)] rounded-3xl bg-black shadow-xl"
+            />
+          </RevealDirectional>
         </div>
       </div>
     </section>
@@ -2198,7 +2125,7 @@ function Services({ onNavigate }: { onNavigate?: (path: string) => void }) {
           ))}
         </StaggerGroup>
 
-        <div className="mt-10 sm:mt-14 text-center">
+        <div className="mt-10 sm:mt-14 flex flex-wrap justify-center gap-4">
           <a
             href="/services"
             onClick={(e) => {
@@ -2211,6 +2138,17 @@ function Services({ onNavigate }: { onNavigate?: (path: string) => void }) {
           >
             <span>Explore All Services &amp; Capabilities</span>
             <span className="btn-arrow-icon">→</span>
+          </a>
+          <a
+            href="/suprabiz-portfolio.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-premium inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-[#08703A] border border-[#08703A]/30 hover:bg-[#F2F7F4] w-full sm:w-auto"
+            style={{ fontFamily: "Manrope, sans-serif" }}
+          >
+            View Portfolio
+            <span className="text-xs font-medium text-[#526056]"></span>
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -3071,6 +3009,14 @@ function Footer({ onNavigate }: { onNavigate?: (path: string) => void }) {
                       {l.name}
                     </a>
                   ))}
+                  <a
+                    href="/suprabiz-portfolio.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[13.5px] sm:text-sm leading-[1.8] text-white/70 hover:text-white transition-colors"
+                  >
+                    Portfolio (PDF) <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
               </div>
             </StaggerItem>
